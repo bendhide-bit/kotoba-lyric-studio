@@ -1,0 +1,17 @@
+{
+  "name": "Kotoba Lyric Studio",
+  "short_name": "Lyric Studio",
+  "description": "単語とSuno構成からタグ付き歌詞を生成します。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f0e7",
+  "theme_color": "#246455",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

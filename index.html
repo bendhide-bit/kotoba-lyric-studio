@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="入力した単語とSuno構成から、Suno AIに貼りやすいタグ付き歌詞を生成するWebアプリ"
+    />
+    <meta name="theme-color" content="#246455" />
+    <title>Kotoba Lyric Studio</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="歌詞生成アプリ">
+        <aside class="control-panel">
+          <div class="brand">
+            <div class="mark" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div>
+              <p class="eyebrow">Kotoba Lyric Studio</p>
+              <h1>単語から歌詞へ</h1>
+            </div>
+          </div>
+
+          <form id="lyricForm" class="controls">
+            <label class="field">
+              <span class="field-label-row">
+                入れたい単語
+                <button type="button" id="clearKeywordsBtn" class="inline-clear">初期化</button>
+              </span>
+              <textarea
+                id="keywords"
+                rows="5"
+                placeholder="例: 夜明け, 風, コンビニ, まだ好き"
+                required
+              ></textarea>
+            </label>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>ジャンル</span>
+                <select id="genre">
+                  <option value="citypop">シティポップ</option>
+                  <option value="rock">ロック</option>
+                  <option value="ballad">バラード</option>
+                  <option value="hiphop">ヒップホップ</option>
+                  <option value="folk">フォーク</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>ムード</span>
+                <select id="mood">
+                  <option value="bittersweet">切ない</option>
+                  <option value="hopeful">前向き</option>
+                  <option value="lonely">孤独</option>
+                  <option value="bright">明るい</option>
+                  <option value="dreamy">夢っぽい</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>視点</span>
+                <select id="voice">
+                  <option value="first">僕 / 私</option>
+                  <option value="you">君へ</option>
+                  <option value="we">僕ら</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>長さ</span>
+                <select id="length">
+                  <option value="short">短め</option>
+                  <option value="medium" selected>標準</option>
+                  <option value="long">長め</option>
+                </select>
+              </label>
+            </div>
+
+            <section class="structure" aria-labelledby="structureTitle">
+              <div class="structure-head">
+                <div>
+                  <p class="field-title" id="structureTitle">Suno構成</p>
+                  <p class="field-note">同じパートの追加、短いイントロ挿入、上下の並べ替えができます。</p>
+                </div>
+                <button type="button" id="resetStructureBtn" class="mini-button">初期化</button>
+              </div>
+              <div class="quick-actions">
+                <button type="button" id="duplicateVerseBtn">Verse 1を追加</button>
+                <button type="button" id="insertShortIntroBtn">サビ後にShort Intro</button>
+              </div>
+              <div class="add-section">
+                <select id="sectionPicker" aria-label="追加するSunoパート"></select>
+                <button type="button" id="addSectionBtn" class="mini-button">末尾に追加</button>
+              </div>
+              <div id="sectionList" class="section-list"></div>
+            </section>
+
+            <div class="actions">
+              <button type="submit" class="primary">Suno用に生成</button>
+              <button type="button" id="surpriseBtn" class="secondary">おまかせ</button>
+            </div>
+          </form>
+        </aside>
+
+        <section class="result-panel">
+          <div class="result-toolbar">
+            <div>
+              <p class="eyebrow">Draft</p>
+              <h2 id="songTitle">まだ白紙のページ</h2>
+            </div>
+            <div class="toolbar-actions">
+              <button type="button" id="copyBtn" title="コピー" aria-label="コピー">
+                <span aria-hidden="true">⧉</span>
+              </button>
+              <button type="button" id="downloadBtn" title="テキスト保存" aria-label="テキスト保存">
+                <span aria-hidden="true">↓</span>
+              </button>
+              <button type="button" id="clearBtn" title="クリア" aria-label="クリア">
+                <span aria-hidden="true">×</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="meter" aria-hidden="true">
+            <span style="--h: 40%"></span>
+            <span style="--h: 66%"></span>
+            <span style="--h: 28%"></span>
+            <span style="--h: 78%"></span>
+            <span style="--h: 52%"></span>
+            <span style="--h: 88%"></span>
+            <span style="--h: 36%"></span>
+            <span style="--h: 70%"></span>
+          </div>
+
+          <div id="keywordChips" class="chips" aria-live="polite"></div>
+          <textarea id="lyricsOutput" class="lyrics" spellcheck="false">ここにSuno用の歌詞が生成されます。</textarea>
+          <p id="status" class="status" role="status">単語を2、3個入れるだけで、Sunoタグ付きの下書きを作れます。</p>
+        </section>
+      </section>
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>
